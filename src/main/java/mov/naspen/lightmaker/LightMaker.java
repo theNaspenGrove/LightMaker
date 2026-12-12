@@ -19,6 +19,8 @@ public final class LightMaker extends JavaPlugin {
 
     public static List<NamespacedKey> recipeList = new ArrayList<>();
 
+    public static boolean rotateLightLevels;
+
     public static int watchPeriod;
 
     @Override
@@ -30,6 +32,7 @@ public final class LightMaker extends JavaPlugin {
         projector = new Highlighter(this);
 
         this.saveDefaultConfig();
+        rotateLightLevels = this.getConfig().getBoolean("rotate-light-levels");
         //If setting is true, register player log-in event.
         if (this.getConfig().getBoolean("grant_recipes_on_login")) {
             getServer().getPluginManager().registerEvents(new PlayerLogin(), this);

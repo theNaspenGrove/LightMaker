@@ -1,10 +1,12 @@
 package mov.naspen.lightmaker.events;
 
+import mov.naspen.lightmaker.LightMaker;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Levelled;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -33,13 +35,14 @@ public class PlayerInteraction implements Listener {
                 //break
                 if (e.getAction() == Action.LEFT_CLICK_BLOCK) {
 
-                    BlockBreakEvent be = new BlockBreakEvent(b, e.getPlayer());
+                    Player p = e.getPlayer();
+                    BlockBreakEvent be = new BlockBreakEvent(b, p);
                     be.callEvent();
-                    if(!be.isCancelled()){
+                    if(!be.isCancelled() && p.getGameMode() != GameMode.CREATIVE){
                         b.breakNaturally();
                         List<Item> items = new ArrayList<>();
                         items.add(b.getWorld().dropItemNaturally(b.getLocation(), lights.get(l)));
-                        if(!(new BlockDropItemEvent(b, b.getState(), e.getPlayer(), items).callEvent())){
+                        if(!(new BlockDropItemEvent(b, b.getState(), p, items).callEvent())){
                             for(Item i : items){
                                 i.remove();
                             }
@@ -47,14 +50,22 @@ public class PlayerInteraction implements Listener {
                     }
                     //add
                 } else if (e.getAction() == Action.RIGHT_CLICK_BLOCK && !e.getPlayer().isSneaking()) {
-                    //if Player is sneaking don't match the light level. If they are use the vanilla level
-                    //get hand level
-                    int handLevel = getLightLevel(e.getItem().asOne());
                     e.setCancelled(true);
-                    BlockData data = b.getBlockData();
-                    ((Levelled) data).setLevel(handLevel);
+                    Levelled data = (Levelled) b.getBlockData();
+
+                    // config option
+                    if (LightMaker.rotateLightLevels) {
+                        if (data.getLevel() == data.getMaximumLevel()) {
+                            data.setLevel(data.getMinimumLevel());
+                        } else {
+                            data.setLevel(data.getLevel() + 1);
+                        }
+                    } else {
+                        data.setLevel(getLightLevel(e.getItem().asOne()));
+                    }
+
                     b.setBlockData(data);
-            }
+                }
             }
         }
     }
