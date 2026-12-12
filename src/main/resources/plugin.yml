@@ -2,4 +2,7 @@ name: LightMaker
 version: ${project.version}
 main: mov.naspen.lightmaker.LightMaker
 api-version: 1.17
-authors: [ naspen ]
+authors:
+  - naspen
+  - Schneeeule_
+description: Fully integrates the Light Block into semi-vanilla survival

@@ -1,10 +1,12 @@
+#Increase the block's light level (as in creative mode) or set it to match the light block hold in hand
+rotate-light-levels: false
 #Should the plugin stop entity spawns in light blocks that are light level 0?
 stop-entity-spawns-at-0: true
 #how often (in ticks) the plugin should summon new light particles for players holding light blocks
 watch-period-in-ticks: 10
 #should the plugin register recipes for the light block item?
 enable_base_recipes: true
-#should the plugin register recipes for the different levels of light block in the stonecutter??
+#should the plugin register recipes for the different levels of light block in the stonecutter?
 enable_level_recipes: true
 #'shapeless' or 'bottled-light' are the valid options
 recipe_type: bottled-light
